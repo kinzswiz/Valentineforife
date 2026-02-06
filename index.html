@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ife ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-family:"Playfair Display";
+font-size:3em;
+opacity:0;
+animation:fadeUp 2s forwards;
+}
+
+p{
+max-width:600px;
+line-height:1.7;
+opacity:0;
+animation:fadeUp 2s forwards;
+animation-delay:1s;
+}
+
+button{
+margin-top:25px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:white;
+color:#24243e;
+transition:0.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.letter{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:40px;
+text-align:center;
+opacity:0;
+transition:1s;
+}
+
+.show{
+opacity:1;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Ife ❤️</h1>
+
+<p>
+This is not just a page.
+It's a small space on the internet created only for you.
+</p>
+
+<button onclick="showLetter()">Open My Heart</button>
+
+</div>
+
+
+<div id="loveLetter" class="letter">
+
+<h1>Happy Valentine’s Day</h1>
+
+<p>
+Hey Ife ❤️,<br><br>
+
+Meeting you has been one of the softest and most beautiful things that has happened in my life.
+You turned normal days into something I look forward to.
+Your presence feels like calm, excitement, and home all at once.<br><br>
+
+I know I’m not perfect, but what I feel for you is real and intentional.
+Every laugh, every conversation, every moment with you means more than I sometimes know how to explain.<br><br>
+
+You make me want to grow, to be better, and to keep choosing you again and again.<br><br>
+
+So this little corner of the internet exists just to say:
+I appreciate you, I cherish you, and I’m really grateful you are mine.<br><br>
+
+Always yours ❤️
+</p>
+
+</div>
+
+
+<script>
+
+function showLetter(){
+document.getElementById("loveLetter").classList.add("show");
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
